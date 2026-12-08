@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} – Movie Logger{% endblock %}
+{% block content %}
+<h2>{{ movie.title }} {% if movie.year %}<span class="muted">({{ movie.year }})</span>{% endif %}</h2>
+<p class="muted">{{ movie.genres | replace("|", " · ") }}</p>
+<p><strong>{{ movie.avg_rating or "No ratings yet" }}</strong>
+   {% if movie.avg_rating %}★ average from {{ movie.num_logs }} logs{% endif %}</p>
+
+<form class="log" method="post" action="/movies/{{ movie.id }}/log">
+  <strong>Log this movie</strong><br><br>
+  User ID <input name="user_id" type="number" min="1" required size="5">
+  Rating <input name="rating" type="number" min="0.5" max="5" step="0.5" required size="4">
+  <br><br>
+  <input name="review" placeholder="Short review (optional)" size="60" maxlength="2000">
+  <button type="submit">Log</button>
+</form>
+
+<h3>Recent logs</h3>
+{% if movie.recent_logs %}
+<table>
+  <tr><th>User</th><th>Rating</th><th>Watched</th><th>Review</th></tr>
+  {% for l in movie.recent_logs %}
+  <tr>
+    <td><a href="/users/{{ l.user_id }}">{{ l.username }}</a></td>
+    <td>{{ l.rating }}★</td>
+    <td>{{ l.watched_on }}</td>
+    <td>{{ l.review or "" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">Nobody has logged this movie yet.</p>
+{% endif %}
+{% endblock %}

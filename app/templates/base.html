@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Movie Logger{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    header a { text-decoration: none; color: inherit; }
+    a { color: #1a5fb4; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #ddd; }
+    input, button { font: inherit; padding: .35rem .5rem; }
+    .muted { color: #777; }
+    form.log { margin-top: 1.5rem; padding: 1rem; background: #f5f5f5; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header><h1><a href="/">🎬 Movie Logger</a></h1></header>
+  {% block content %}{% endblock %}
+</body>
+</html>

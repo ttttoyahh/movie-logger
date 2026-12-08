@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }}'s diary – Movie Logger{% endblock %}
+{% block content %}
+<h2>{{ user.username }}'s diary</h2>
+{% if user.entries %}
+<table>
+  <tr><th>Watched</th><th>Movie</th><th>Rating</th><th>Review</th></tr>
+  {% for e in user.entries %}
+  <tr>
+    <td>{{ e.watched_on }}</td>
+    <td><a href="/movies/{{ e.movie_id }}">{{ e.title }}</a> {% if e.year %}<span class="muted">({{ e.year }})</span>{% endif %}</td>
+    <td>{{ e.rating }}★</td>
+    <td>{{ e.review or "" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted">Showing the 50 most recent entries.</p>
+{% else %}
+<p class="muted">No movies logged yet.</p>
+{% endif %}
+{% endblock %}

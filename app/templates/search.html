@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" action="/">
+  <input name="q" value="{{ q }}" placeholder="Search movies, e.g. toy story" size="40" autofocus>
+  <button type="submit">Search</button>
+</form>
+
+{% if q %}
+  {% if results %}
+  <table>
+    <tr><th>Title</th><th>Year</th><th>Avg rating</th><th>Logs</th></tr>
+    {% for m in results %}
+    <tr>
+      <td><a href="/movies/{{ m.id }}">{{ m.title }}</a></td>
+      <td>{{ m.year or "" }}</td>
+      <td>{{ m.avg_rating or "–" }}</td>
+      <td>{{ m.num_logs }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No movies found for “{{ q }}”.</p>
+  {% endif %}
+{% else %}
+  <p class="muted">Try “matrix”, “toy”, or “star”. Example diary: <a href="/users/1">user 1</a>.</p>
+{% endif %}
+{% endblock %}
