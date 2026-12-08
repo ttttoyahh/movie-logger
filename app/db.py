@@ -14,6 +14,9 @@ pool = ConnectionPool(
     min_size=1,
     max_size=POOL_SIZE,
     kwargs={"row_factory": dict_row},
+    # Test each connection before use, so the app recovers by itself after the
+    # database restarts or is restored (instead of failing the first requests).
+    check=ConnectionPool.check_connection,
     open=False,  # opened when the app starts (see main.py)
 )
 

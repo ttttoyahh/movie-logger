@@ -54,6 +54,27 @@ docker compose down                   # stop (keeps the data)
 docker compose down -v                # stop AND delete the database
 ```
 
+## Deploy on a server (self-hosted or cloud)
+
+```bash
+git clone https://github.com/YOUR-USERNAME/movie-logger.git && cd movie-logger
+cp .env.example .env && nano .env        # set POSTGRES_PASSWORD and SITE_DOMAIN
+docker compose --profile https up -d --build
+docker compose run --rm app python seed/load_movielens.py
+```
+
+`--profile https` also starts Caddy, which serves the site at `https://SITE_DOMAIN` with
+a free Let's Encrypt certificate. The app port (8000) is bound to localhost only, and
+Postgres is not exposed at all.
+
+Backups (`scripts/`):
+
+```bash
+./scripts/backup.sh                    # pg_dump to backups/, keeps the 7 newest
+./scripts/check_data.sh                # row counts + data fingerprint
+./scripts/restore.sh backups/<file>    # drop DB, restore, print time taken
+```
+
 ## API
 
 | Method | Route | Purpose |
