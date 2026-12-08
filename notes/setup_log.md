@@ -20,19 +20,23 @@ Date: 2026-12-08
 | 6 | Backup + nightly cron | 05:43 | 05:46 | ~3 | First backup 0.75 s, 1.2 MB. Cron line didn't save via editor; added with one command |
 |   | **Total** | 05:22 | 05:46 | **~24** | About 10 of those minutes were troubleshooting |
 
-## Cloud VM (Day 3)
+## Cloud VM
 
-Provider / region:
-Instance type: (vCPU, RAM, disk) — price per hour:
-Network: Public IP; HTTPS via Caddy + Let's Encrypt
+Provider / region: AWS EC2, us-east-2 (Ohio)
+Instance type: c7i-flex.large (2 vCPU, 4 GiB RAM, x86_64) + 20 GiB gp3 disk
+Price: ~$0.085/hr on-demand (~$62/month) + Elastic IP $0.005/hr + disk ~$1.60/month
+Plan: AWS Free plan (credits); c7i-flex.large is Free plan eligible
+Network: Elastic IP; HTTPS via Caddy + Let's Encrypt (https://cloudofthemoviesproj.duckdns.org)
+Server time zone changed from UTC to America/Chicago to match the self-hosted VM
+Date: 2026-12-08
 
 | # | Step | Start | End | Minutes | Problems / notes |
 |---|------|-------|-----|---------|------------------|
-| 1 | Create VM + firewall / security group | | | | |
-| 2 | SSH in, install Docker | | | | |
-| 3 | Clone repo, create .env | | | | |
-| 4 | Start app + seed data | | | | |
-| 5 | Domain / DNS record | | | | |
-| 6 | HTTPS working (Caddy) | | | | |
-| 7 | Backup + nightly cron | | | | |
-|   | **Total** | | | | |
+| 1 | Choose instance + launch VM | 05:55 | ~06:12 | ~17 | Free plan limits instance types; picked c7i-flex.large to match 2 vCPU / 4 GB |
+| 2 | Elastic IP + SSH in | ~06:12 | 06:25 | ~13 | SSH timed out at first (wrong IP / firewall rule); fixed and connected |
+| 3 | Install Docker | 06:25 | ~06:27 | ~2 | |
+| 4 | Clone repo, .env, start app + seed | ~06:27 | ~06:30 | ~3 | Postgres pull 3.7 s, app build 9.8 s (VM: 10.2 s / 21.5 s) |
+| 5 | DuckDNS domain + HTTPS (Caddy) | ~06:30 | ~06:35 | ~5 | First subdomain didn't exist (NXDOMAIN); used a new one and the cert worked |
+| 6 | Backup + nightly cron | ~06:35 | 06:37 | ~2 | Backup 0.39 s, 1.2 MB (VM: 0.75 s) |
+| 7 | Verify health + phone test | 06:37 | 06:40 | ~3 | /health OK locally and over HTTPS |
+|   | **Total** | 05:55 | 06:40 | **~45** | About 15 min were troubleshooting (instance choice, SSH) |
