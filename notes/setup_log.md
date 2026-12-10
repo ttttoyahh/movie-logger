@@ -40,3 +40,8 @@ Date: 2026-12-08
 | 6 | Backup + nightly cron | ~06:35 | 06:37 | ~2 | Backup 0.39 s, 1.2 MB (VM: 0.75 s) |
 | 7 | Verify health + phone test | 06:37 | 06:40 | ~3 | /health OK locally and over HTTPS |
 |   | **Total** | 05:55 | 06:40 | **~45** | About 15 min were troubleshooting (instance choice, SSH) |
+
+
+## Uptime notes
+- 2026-12-08 06:50: both monitors started
+- (date/time): Mac closed/asleep, planned (self-hosted down)
