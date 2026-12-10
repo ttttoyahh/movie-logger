@@ -1,0 +1,47 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:diary}
+    ✓ 'max>=0' max=57.52ms
+
+    http_req_duration{name:log}
+    ✓ 'max>=0' max=80.81ms
+
+    http_req_duration{name:movie}
+    ✓ 'max>=0' max=214.27ms
+
+    http_req_duration{name:search}
+    ✓ 'max>=0' max=151.32ms
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 5900    48.416358/s
+    checks_succeeded...: 100.00% 5900 out of 5900
+    checks_failed......: 0.00%   0 out of 5900
+
+    ✓ status is 2xx
+
+    HTTP
+    http_req_duration..............: avg=18.64ms med=16.47ms p(90)=25.39ms p(95)=28.16ms p(99)=43.79ms max=214.27ms
+      { expected_response:true }...: avg=18.64ms med=16.47ms p(90)=25.39ms p(95)=28.16ms p(99)=43.79ms max=214.27ms
+      { name:diary }...............: avg=16.44ms med=16.34ms p(90)=18.29ms p(95)=19.34ms p(99)=23.29ms max=57.52ms 
+      { name:log }.................: avg=16.91ms med=16.42ms p(90)=18.02ms p(95)=18.43ms p(99)=34ms    max=80.81ms 
+      { name:movie }...............: avg=16.22ms med=15.75ms p(90)=17.42ms p(95)=18.53ms p(99)=24.65ms max=214.27ms
+      { name:search }..............: avg=25.19ms med=23.83ms p(90)=32.03ms p(95)=37.07ms p(99)=53.05ms max=151.32ms
+    http_req_failed................: 0.00%  0 out of 5918
+    http_reqs......................: 5918   48.564069/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.02s   med=1.02s   p(90)=1.42s   p(95)=1.47s   p(99)=1.51s   max=1.77s   
+    iterations.....................: 5900   48.416358/s
+    vus............................: 22     min=22        max=50
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 10 MB  85 kB/s
+    data_sent......................: 468 kB 3.8 kB/s
+
+
+
