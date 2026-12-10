@@ -22,6 +22,14 @@ export const options = {
     },
   },
   summaryTrendStats: ["avg", "med", "p(90)", "p(95)", "p(99)", "max"],
+  // These thresholds never fail a run. They only make k6 include
+  // per-endpoint latency in the --summary-export JSON.
+  thresholds: {
+    "http_req_duration{name:movie}": ["max>=0"],
+    "http_req_duration{name:search}": ["max>=0"],
+    "http_req_duration{name:diary}": ["max>=0"],
+    "http_req_duration{name:log}": ["max>=0"],
+  },
 };
 
 const SEARCH_TERMS = [
